@@ -1,0 +1,67 @@
+version: "3.8"
+
+services:
+  # ================== BACKEND ==================
+  backend:
+    build: ./backend
+    container_name: fortnite-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./backend/database:/app/database
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:///./database/game.db
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      DEBUG: 'True'
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - game-network
+    restart: unless-stopped
+
+  # ================== FRONTEND (DEVELOPMENT) ==================
+  frontend-dev:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+    container_name: fortnite-frontend-dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      VITE_API_URL: http://localhost:8000
+    command: npm run dev -- --host
+    depends_on:
+      - backend
+    networks:
+      - game-network
+    restart: unless-stopped
+
+  # ================== FRONTEND (PRODUCTION) ==================
+  frontend-prod:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: production
+    container_name: fortnite-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - game-network
+    restart: unless-stopped
+
+# ================== NETWORKS ==================
+networks:
+  game-network:
+    driver: bridge
+
+# ================== VOLUMES ==================
+volumes:
+  db-data:
+    driver: local

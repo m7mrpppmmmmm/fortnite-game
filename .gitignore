@@ -1,0 +1,53 @@
+# Git ignore for Fortnite-Style Battle Royale project
+
+## Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+## Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+## Build
+dist/
+build/
+*.local
+.vite/
+
+## IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+## Sensitive
+.env
+*.log
+*.db
+database/*.db
+*.sqlite
+*.sqlite3
+
+## Others
+coverage/
+.coverage
+*.pid
+.pytest_cache/
+
+# End of .gitignore

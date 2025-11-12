@@ -1,0 +1,68 @@
+.minimapContainer {
+  position: absolute;
+  top: 140px;
+  right: 20px;
+  width: 150px;
+  height: 150px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.minimapCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.minimapInfo {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: monospace;
+}
+
+.inStorm {
+  color: #ff4444;
+  font-weight: 700;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.distance {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 700;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 768px) {
+  .minimapContainer {
+    width: 100px;
+    height: 100px;
+    top: 120px;
+    right: 10px;
+  }
+
+  .minimapInfo {
+    font-size: 0.65rem;
+  }
+}

@@ -1,0 +1,258 @@
+.stormTimer {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid rgba(136, 68, 255, 0.5);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.timerLabel {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.timerValue {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+}
+
+.timerValue.timerValueWarning {
+  color: #ffaa00;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.timerValue.timerValueCritical {
+  color: #ff4444;
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+.timerWarning {
+  color: #ff4444;
+  font-size: 0.9rem;
+  font-weight: 700;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.shrinkingAlert {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 50px;
+  background: rgba(255, 68, 68, 0.95);
+  border: 4px solid #ff0000;
+  border-radius: 16px;
+  z-index: 1000;
+  animation: shake 0.5s ease, fadeOut 0.5s ease 2.5s;
+  pointer-events: none;
+}
+
+.alertIcon {
+  font-size: 4rem;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.alertText {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.alertSubtext {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  25% {
+    transform: translate(-52%, -50%);
+  }
+  75% {
+    transform: translate(-48%, -50%);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.inStormWarning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.stormVignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 30%, rgba(136, 68, 255, 0.6) 100%);
+  pointer-events: none;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.stormDamageIndicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 32px;
+  background: rgba(136, 68, 255, 0.9);
+  border: 3px solid #8844ff;
+  border-radius: 12px;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.damageIcon {
+  font-size: 2rem;
+}
+
+.damageText {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.damageAmount {
+  color: #ff4444;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.directionArrow {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  font-size: 3rem;
+  color: #00ff00;
+  text-shadow: 0 0 10px #00ff00;
+  animation: bounce 1s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+.distanceText {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.phaseIndicator {
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(136, 68, 255, 0.5);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.phaseLabel {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+.phaseNumber {
+  color: #8844ff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+@media (max-width: 768px) {
+  .stormTimer {
+    top: 50px;
+    padding: 10px 20px;
+  }
+
+  .timerValue {
+    font-size: 1.5rem;
+  }
+
+  .shrinkingAlert {
+    padding: 20px 30px;
+  }
+
+  .alertText {
+    font-size: 1.5rem;
+  }
+
+  .phaseIndicator {
+    bottom: 20px;
+    left: 10px;
+  }
+}

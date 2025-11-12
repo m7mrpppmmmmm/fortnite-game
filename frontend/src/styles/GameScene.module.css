@@ -1,0 +1,57 @@
+.gameContainer {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  outline: none;
+}
+
+.loadingScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.5s ease;
+}
+
+.loadingContent {
+  text-align: center;
+  color: #fff;
+  max-width: 500px;
+  padding: 2rem;
+}
+
+.loadingContent h2 { font-size: 2rem; margin-bottom: 2rem; }
+.progressBar { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; margin: 1.5rem 0; }
+.progressFill { height: 100%; background: linear-gradient(90deg,#667eea,#764ba2); border-radius: 4px; transition: width 0.3s ease; box-shadow: 0 0 10px rgba(102,126,234,0.5); }
+.loadingContent p { font-size: 1.25rem; margin: 1rem 0; font-weight: 600; }
+.loadingTip { font-size: 0.9rem !important; opacity: 0.7; font-style: italic; margin-top: 2rem !important; }
+
+.errorScreen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; color: #fff; text-align: center; padding: 2rem; }
+.errorScreen h2 { font-size: 2rem; color: #ff4444; margin-bottom: 1rem; }
+.errorScreen p { font-size: 1rem; opacity: 0.8; margin-bottom: 2rem; max-width: 500px; }
+.errorScreen button { padding: .875rem 2rem; background: linear-gradient(135deg,#667eea,#764ba2); border: none; border-radius: 8px; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+.errorScreen button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102,126,234,0.4); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 768px) {
+  .loadingContent h2 { font-size: 1.5rem; }
+  .loadingContent p { font-size: 1rem; }
+  .loadingTip { font-size: 0.8rem !important; }
+  .errorScreen h2 { font-size: 1.5rem; }
+}

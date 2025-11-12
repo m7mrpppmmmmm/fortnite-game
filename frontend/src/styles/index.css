@@ -1,0 +1,7 @@
+/* سيتم استبدال هذه الأنماط بأنماط اللعبة الفعلية في المراحل اللاحقة */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+#root { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; }
+.welcome-container { text-align: center; padding: 2rem; }
+.welcome-container h1 { font-size: 3rem; margin-bottom: 1rem; }
+.welcome-container p { font-size: 1.2rem; margin-bottom: 0.5rem; }

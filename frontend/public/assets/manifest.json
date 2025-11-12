@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "models": {
+    "player_male": "/assets/models/characters/player_male.glb",
+    "player_female": "/assets/models/characters/player_female.glb",
+    "rifle_ar": "/assets/models/weapons/rifle_ar.glb",
+    "shotgun_pump": "/assets/models/weapons/shotgun_pump.glb",
+    "pistol_9mm": "/assets/models/weapons/pistol_9mm.glb",
+    "sniper_bolt": "/assets/models/weapons/sniper_bolt.glb",
+    "building_wall": "/assets/models/building/wall.glb",
+    "building_floor": "/assets/models/building/floor.glb",
+    "building_ramp": "/assets/models/building/ramp.glb",
+    "building_roof": "/assets/models/building/roof.glb",
+    "tree_pine": "/assets/models/environment/tree_pine.glb",
+    "tree_oak": "/assets/models/environment/tree_oak.glb",
+    "rock_large": "/assets/models/environment/rock_large.glb",
+    "loot_box": "/assets/models/props/loot_box.glb"
+  },
+  "textures": {
+    "grass_color": "/assets/textures/terrain/grass_color.jpg",
+    "grass_normal": "/assets/textures/terrain/grass_normal.jpg",
+    "grass_roughness": "/assets/textures/terrain/grass_roughness.jpg",
+    "dirt_color": "/assets/textures/terrain/dirt_color.jpg",
+    "rock_color": "/assets/textures/terrain/rock_color.jpg",
+    "concrete_color": "/assets/textures/building/concrete_color.jpg",
+    "concrete_normal": "/assets/textures/building/concrete_normal.jpg",
+    "wood_color": "/assets/textures/building/wood_color.jpg",
+    "metal_color": "/assets/textures/building/metal_color.jpg",
+    "skybox_day_px": "/assets/textures/skybox/day/px.jpg",
+    "skybox_day_nx": "/assets/textures/skybox/day/nx.jpg",
+    "skybox_day_py": "/assets/textures/skybox/day/py.jpg",
+    "skybox_day_ny": "/assets/textures/skybox/day/ny.jpg",
+    "skybox_day_pz": "/assets/textures/skybox/day/pz.jpg",
+    "skybox_day_nz": "/assets/textures/skybox/day/nz.jpg"
+  },
+  "audio": {
+    "gunshot_rifle": "/assets/audio/weapons/gunshot_rifle.mp3",
+    "gunshot_shotgun": "/assets/audio/weapons/gunshot_shotgun.mp3",
+    "footstep_grass": "/assets/audio/footsteps/grass.mp3",
+    "footstep_concrete": "/assets/audio/footsteps/concrete.mp3",
+    "build_place": "/assets/audio/building/place.mp3",
+    "build_destroy": "/assets/audio/building/destroy.mp3",
+    "ambient_wind": "/assets/audio/ambient/wind.mp3",
+    "music_lobby": "/assets/audio/music/lobby.mp3",
+    "music_game": "/assets/audio/music/game.mp3"
+  },
+  "essential": ["grass_color", "concrete_color", "player_male"]
+}

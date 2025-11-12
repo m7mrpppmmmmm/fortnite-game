@@ -1,0 +1,25 @@
+{
+  "name": "fortnite-game",
+  "version": "1.0.0",
+  "description": "Fortnite-Style Battle Royale Game",
+  "private": true,
+  "workspaces": ["frontend"],
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && uvicorn app.main:app --reload",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build",
+    "docker:logs": "docker-compose logs -f",
+    "clean": "rm -rf frontend/node_modules frontend/dist backend/__pycache__ backend/database/*.db"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
